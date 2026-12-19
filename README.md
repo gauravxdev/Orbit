@@ -99,7 +99,7 @@ Have an idea? [Open an issue](https://github.com/gauravxdev/Orbit/issues) or dro
 
 ## 📜 License & Legal
 
-Orbit is open-source under the **MIT License**. 
+Orbit is open-source under the **GNU Affero General Public License v3.0 (AGPL-3.0)**. See [LICENSE](LICENSE) for the full text.
 
 **IMPORTANT**: Orbit does not host any media files. All streaming content is sourced via third-party APIs. Users are responsible for ensuring they comply with local laws and the terms of service of any third-party providers.
 

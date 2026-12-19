@@ -40,14 +40,6 @@
     *;
 }
 
-# Keep all methods and fields required for Java-Python interop
--keepmethods give-all {
-    <init>();
-    callAttr(...);
-    getModule(...);
-    toJava(...);
-}
-
 # Don't remove or rename the native Python bridge methods
 -keep class com.orbit.app.PythonBridgeModule {
     <methods>;
@@ -86,3 +78,18 @@
 -keepclasseswithmembers class com.orbit.app.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
+
+# --- Missing classes reported by R8 (from android/app/build/outputs/mapping/release/missing_rules.txt) ---
+# JVM-only classes used by jaudiotagger and Rhino; never called on Android
+-dontwarn java.awt.image.BufferedImage
+-dontwarn javax.imageio.ImageIO
+-dontwarn javax.imageio.stream.ImageInputStream
+-dontwarn java.beans.BeanDescriptor
+-dontwarn java.beans.BeanInfo
+-dontwarn java.beans.IntrospectionException
+-dontwarn java.beans.Introspector
+-dontwarn java.beans.PropertyDescriptor
+-dontwarn javax.script.ScriptEngineFactory
+# Compile-time/test-only references from Fresco and SLF4J
+-dontwarn com.facebook.common.internal.VisibleForTesting
+-dontwarn org.slf4j.impl.StaticLoggerBinder
